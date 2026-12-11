@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-neo-yellow: #FBFF48;
+  --color-neo-pink: #FF70A6;
+  --color-neo-blue: #3B82F6;
+  --color-neo-green: #33FF57;
+  --color-neo-purple: #A855F7;
+  --color-neo-orange: #FF9F1C;
+  --color-neo-red: #FF2A2A;
+  --color-neo-white: #FFFDF5;
+  --color-neo-black: #121212;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-hard: 4px 4px 0px 0px #000;
+  --shadow-hard-sm: 2px 2px 0px 0px #000;
+  --shadow-hard-lg: 8px 8px 0px 0px #000;
+  --shadow-hard-xl: 12px 12px 0px 0px #000;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #FFFDF5;
+    background-image:
+      radial-gradient(#000 1px, transparent 1px),
+      linear-gradient(to right, #e5e5e5 1px, transparent 1px),
+      linear-gradient(to bottom, #e5e5e5 1px, transparent 1px);
+    background-size: 40px 40px, 100px 100px, 100px 100px;
+    color: #121212;
+    overflow-x: clip;
+  }
+}
+
+@media (pointer: fine) and (min-width: 1024px) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active input,
+  body.custom-cursor-active textarea {
+    cursor: none;
+  }
+}
+
+.text-stroke-black {
+  -webkit-text-stroke: 3px #000;
+}
+
+.glitch-hover:hover {
+  animation: glitch-anim 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+  color: #FF2A2A;
+}
+
+@keyframes glitch-anim {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .glitch-hover:hover {
+    animation: none;
+  }
+}

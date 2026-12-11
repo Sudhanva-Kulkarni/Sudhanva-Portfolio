@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="4" y="4" width="56" height="56" fill="#121212" />
+  <rect x="0" y="0" width="56" height="56" fill="#FBFF48" stroke="#121212" stroke-width="5" />
+  <text
+    x="28"
+    y="37"
+    text-anchor="middle"
+    font-family="Arial Black, sans-serif"
+    font-weight="900"
+    font-size="25"
+    fill="#121212"
+  >
+    SK
+  </text>
+</svg>

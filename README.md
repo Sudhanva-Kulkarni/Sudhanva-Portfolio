@@ -1,16 +1,67 @@
-# React + Vite
+# Sudhanva Kulkarni — Portfolio (Next.js + Framer Motion + Tailwind CSS)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Neo-brutalist developer portfolio built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion**.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Framework:** Next.js 16 (App Router) + React 19 + TypeScript
+- **Styling:** Tailwind CSS v4 (`@theme inline` design tokens in `src/app/globals.css`)
+- **Animations:** Framer Motion (`useScroll`, `useSpring`, `useMotionValue`, `AnimatePresence`, `whileInView`, `prefers-reduced-motion` support)
+- **Fonts & Icons:** `next/font/google` (`Space Grotesk`, `JetBrains Mono`) and `remixicon`
+- **Validation:** Zod (`src/app/api/contact/route.ts`)
 
-## React Compiler
+## Local Development (Windows PowerShell)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```powershell
+# 1. Install dependencies
+npm install
 
-## Expanding the ESLint configuration
+# 2. Copy environment template and configure contact delivery
+Copy-Item .env.example .env.local
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+# 3. Start the dev server
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Environment Variables
+
+Configure these in `.env.local` (and in Vercel Project Settings for production):
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `FORMSPREE_ENDPOINT` | Yes (if not using Resend) | Formspree form endpoint (e.g. `https://formspree.io/f/xnjbryde`) |
+| `RESEND_API_KEY` | Optional | Resend API key; if set, `/api/contact` sends via Resend instead of Formspree |
+| `CONTACT_FROM_EMAIL` | Optional | Sender address for Resend (defaults to `Portfolio <onboarding@resend.dev>`) |
+| `CONTACT_TO_EMAIL` | Optional | Recipient address for Resend (defaults to `sudhanvakulkarni1305@gmail.com`) |
+
+## Editing Content Without Touching Components
+
+All resume and portfolio content lives in strictly typed data modules under `src/data/`:
+
+- `src/data/profile.ts` — Name, headline, bio summary, contact info, social links, resume PDF path, and stats
+- `src/data/skills.ts` — `TECH_STACK` grid items and hover colors
+- `src/data/education.ts` — `Education_Log` timeline entries
+- `src/data/projects.ts` — `Selected Works` cards (`SpecProbe`, `SaveState`, `Get-It`)
+- `src/data/achievements.ts` — `ACHIEVEMENTS.txt` cards (hackathons, rankings, club mentorship)
+- `src/data/navigation.ts` — Navbar links, footer sitemap, and marquee banner text
+
+Static assets (resume PDF and project screenshots) live in `public/`.
+
+## Scripts
+
+```powershell
+npm run dev        # Start local Next.js dev server
+npm run typecheck  # Run strict TypeScript check (tsc --noEmit)
+npm run lint       # Run ESLint
+npm run build      # Create production build
+npm run start      # Serve production build locally
+```
+
+## Deploying to Vercel
+
+1. Push the repository to GitHub (`Sudhanva-Kulkarni/Sudhanva-Portfolio`).
+2. Import the repository in Vercel (framework preset: **Next.js**).
+3. Add `FORMSPREE_ENDPOINT` (or `RESEND_API_KEY`) under **Environment Variables**.
+4. Deploy.
